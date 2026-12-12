@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+  /* CHRISTMAS LOGO: during December the True Vine logo swaps to the festive emblem
+     (images/logo-christmas.png). It switches back on its own on January 1. */
+  (function () { if (new Date().getMonth() === 11) document.documentElement.classList.add('xmas'); })();
+</script>
   <link rel="icon" type="image/x-icon" href="favicon.ico"/>
   <link rel="icon" type="image/png" href="favicon.png"/>
   <!-- Google tag (gtag.js) -->
@@ -997,14 +1002,18 @@
       text-decoration: underline;
     }
 
-  </style>
+  
+    /* Christmas logo swap (December only) */
+    html.xmas img.tvm-logo { visibility: hidden; }
+    html.xmas img.tvm-logo.xmas-ready { visibility: visible; mix-blend-mode: normal !important; filter: drop-shadow(0 4px 14px rgba(0,0,0,0.35)) !important; }
+</style>
   <script async src="https://widgets.butter.com/latest.umd.cjs?acct=pzr5Op&p=other"></script>
 </head>
 <body>
 
   <!-- INTRO OVERLAY -->
   <div id="intro-overlay">
-    <img src="images/logo.jpeg" alt="True Vine Mission Logo" class="intro-logo"/>
+    <img src="images/logo.jpeg" alt="True Vine Mission Logo" class="tvm-logo intro-logo"/>
     <div class="intro-text">
       <span class="intro-line intro-line1">What if</span>
       <span class="intro-line intro-line2">we got it</span>
@@ -1114,7 +1123,7 @@
     <div class="hero-gold-bar"></div>
 
     <div>
-      <img src="images/logo.jpeg" alt="True Vine Mission Logo" class="hero-logo-img"/>
+      <img src="images/logo.jpeg" alt="True Vine Mission Logo" class="tvm-logo hero-logo-img"/>
       <div class="hero-eyebrow fade-up d1">Celina, TX · Opening May 2027</div>
       <h1 class="hero-title fade-up d2">
         <em>Unlocking</em> the voices<br>
@@ -1697,7 +1706,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="nav-logo">
-          <img src="images/logo.jpeg" alt="True Vine Mission Logo" class="nav-logo-img"/>
+          <img src="images/logo.jpeg" alt="True Vine Mission Logo" class="tvm-logo nav-logo-img"/>
           <div class="nav-logo-text">
             <span class="nav-logo-main">True Vine Mission</span>
             <span class="nav-logo-sub">Celina, TX · Est. 2026</span>
@@ -1918,5 +1927,20 @@
 
   </script>
 
+<script>
+  (function () {
+    if (!document.documentElement.classList.contains('xmas')) return;
+    [].slice.call(document.querySelectorAll('img.tvm-logo')).forEach(function (img) {
+      var original = img.getAttribute('src');
+      function show() { img.classList.add('xmas-ready'); }
+      img.addEventListener('load', show, { once: true });
+      img.addEventListener('error', function () {        // if the Christmas image is missing, fall back to the normal logo
+        img.src = original; document.documentElement.classList.remove('xmas');
+      }, { once: true });
+      img.src = 'images/logo-christmas.png';
+      if (img.complete && img.naturalWidth) show();
+    });
+  })();
+</script>
 </body>
 </html>
