@@ -993,6 +993,42 @@
       transition: background 0.2s ease;
     }
     #newsletter-popup .btn-popup-submit:hover { background: #b5852a; }
+
+    /* ===== NEW YEAR 2027 POP-UP LOOK ===== */
+    #newsletter-popup.ny2027 { background: var(--cream); color: var(--forest); padding: 0 0 1.8rem; border-top: none; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+    #newsletter-popup.ny2027 .ny-hero { position: relative; padding: 2.1rem 2rem 1.7rem; background: linear-gradient(135deg, #C8972A 0%, #E6BB55 50%, #C8972A 100%); color: var(--forest); overflow: hidden; }
+    #newsletter-popup.ny2027 .ny-hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.9;
+      background:
+        radial-gradient(circle, #1B3A2D 0 3px, transparent 4px) 12% 22% no-repeat,
+        radial-gradient(circle, #FFFFFF 0 4px, transparent 5px) 8% 70% no-repeat,
+        radial-gradient(circle, #1B3A2D 0 3px, transparent 4px) 3% 42% no-repeat,
+        radial-gradient(circle, #FFFFFF 0 3px, transparent 4px) 30% 14% no-repeat,
+        radial-gradient(circle, #2A5940 0 4px, transparent 5px) 84% 18% no-repeat,
+        radial-gradient(circle, #FFFFFF 0 4px, transparent 5px) 92% 58% no-repeat,
+        radial-gradient(circle, #1B3A2D 0 3px, transparent 4px) 97% 96% no-repeat,
+        radial-gradient(circle, #FFFFFF 0 3px, transparent 4px) 66% 10% no-repeat,
+        radial-gradient(circle, #2A5940 0 3px, transparent 4px) 16% 88% no-repeat,
+        radial-gradient(circle, #FFFFFF 0 2px, transparent 3px) 88% 88% no-repeat;
+      background-size: 10px 10px; }
+    #newsletter-popup.ny2027 .ny-hero > * { position: relative; }
+    #newsletter-popup.ny2027 .ny-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--forest); opacity: 0.8; }
+    #newsletter-popup.ny2027 .ny-year { font-family: 'Cormorant Garamond', serif; font-size: 3.3rem; font-weight: 700; line-height: 1; margin-top: 0.35rem; color: var(--forest); }
+    #newsletter-popup.ny2027 .ny-sub { margin-top: 0.6rem; font-size: 0.95rem; font-weight: 500; color: var(--forest); }
+    #newsletter-popup.ny2027 .ny-body { padding: 1.5rem 2.2rem 0; }
+    @media (max-width: 480px) { #newsletter-popup.ny2027 .ny-year { font-size: 2.55rem; } #newsletter-popup.ny2027 .ny-hero { padding: 1.9rem 1.4rem 1.5rem; } #newsletter-popup.ny2027 .ny-body { padding: 1.4rem 1.5rem 0; } }
+    #newsletter-popup.ny2027 h3 { color: var(--forest); margin-top: 0; }
+    #newsletter-popup.ny2027 p { color: #4A4A40; }
+    #newsletter-popup.ny2027 .popup-close { color: var(--forest); z-index: 2; }
+    #newsletter-popup.ny2027 .popup-close:hover { color: #fff; }
+    #newsletter-popup.ny2027 .popup-input { background: #fff; border: 1px solid rgba(27,58,45,0.2); color: var(--ink); }
+    #newsletter-popup.ny2027 .popup-input::placeholder { color: #8A8A7C; }
+    #newsletter-popup.ny2027 .popup-input:focus { outline: none; border-color: var(--gold); }
+    #newsletter-popup.ny2027 button.btn-popup-submit { background: var(--forest); color: #fff; }
+    #newsletter-popup.ny2027 button.btn-popup-submit:hover { background: var(--forest-mid); }
+    #newsletter-popup.ny2027 a.btn-popup-submit { color: #8a6516 !important; border-color: var(--gold) !important; }
+    #newsletter-popup.ny2027 a.btn-popup-submit:hover { background: var(--gold-light) !important; }
+    #newsletter-popup.ny2027 .popup-dismiss { color: #6B6B5E; }
+    #newsletter-popup.ny2027 #newsletter-popup-thanks { padding: 2.2rem 2rem 0.5rem !important; }
     #newsletter-popup .popup-dismiss {
       display: inline-block;
       margin-top: 1rem;
@@ -1024,7 +1060,7 @@
 
   <!-- NEWSLETTER POPUP -->
   <div id="newsletter-popup-backdrop">
-    <div id="newsletter-popup">
+    <div id="newsletter-popup" class="ny2027">
       <button class="popup-close" aria-label="Close" onclick="closeNewsletterPopup()">&times;</button>
 
       <!-- HIDDEN: North Texas Giving Day promo (event ended — restore by unhiding this and hiding the block below) -->
@@ -1038,9 +1074,15 @@
 
       <!-- ACTIVE: newsletter signup + Givebutter donate -->
       <div id="newsletter-popup-content">
-        <div class="section-eyebrow" style="display:flex;">Stay Connected</div>
+        <!-- NEW YEAR BANNER (remove this block and the "ny2027" class later in the year) -->
+        <div class="ny-hero">
+          <div class="ny-kicker">Welcome to</div>
+          <div class="ny-year">Happy 2027!!</div>
+          <div class="ny-sub">The year True Vine Mission opens its doors.</div>
+        </div>
+        <div class="ny-body">
         <h3>Join Our Newsletter</h3>
-        <p>Sign up for our newsletter to be the first to get our monthly newsletter, events, and more.</p>
+        <p>Be the first to hear our pilot program news, events, and stories from our spellers.</p>
         <form class="popup-form" id="newsletterPopupForm" action="https://formspree.io/f/mgonynjk" method="POST">
           <input type="hidden" name="_subject" value="New Newsletter Signup — True Vine Mission (Popup)"/>
           <input type="hidden" name="type" value="Newsletter Signup - Popup"/>
@@ -1053,12 +1095,13 @@
         </form>
         <div id="newsletter-popup-error" style="display:none; color:var(--gold); font-size:0.8rem; margin-top:0.8rem;">Something went wrong — please try again.</div>
         <div style="display:flex; align-items:center; gap:0.8rem; margin:1.1rem 0;">
-          <div style="flex:1; height:1px; background:rgba(255,255,255,0.15);"></div>
-          <span style="font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.5);">or</span>
-          <div style="flex:1; height:1px; background:rgba(255,255,255,0.15);"></div>
+          <div style="flex:1; height:1px; background:rgba(27,58,45,0.15);"></div>
+          <span style="font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:#6B6B5E;">or</span>
+          <div style="flex:1; height:1px; background:rgba(27,58,45,0.15);"></div>
         </div>
         <a href="https://givebutter.com/monthly-giving-5ch2u4" target="_blank" class="btn-popup-submit" style="display:block; text-align:center; text-decoration:none; background:transparent; border:1px solid var(--gold); color:var(--gold);">Donate via Givebutter →</a>
         <span class="popup-dismiss" onclick="closeNewsletterPopup()">No thanks</span>
+        </div>
       </div>
       <div id="newsletter-popup-thanks" style="display:none; text-align:center; padding: 1rem 0 0.5rem;">
         <h3 style="margin-top:0;">You're on the list! 🎉</h3>
